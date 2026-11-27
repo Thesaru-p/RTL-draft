@@ -52,7 +52,6 @@ if (canReveal && !reducedMotion.matches) {
   }
 
   const groups = [
-    { selector: ".section-heading .eyebrow, .community-copy .eyebrow, .faq .eyebrow, .contact-cta > .eyebrow", kind: "rise" },
     { selector: ".section-heading p, .community-copy > p, .faq h2 + p, .contact-cta > p", kind: "rise", delay: 105 },
     { selector: ".campus-grid > li, .overview-card, .path-grid > li", kind: "rise", stagger: 68 },
     { selector: ".questions > details", kind: "rise", stagger: 57 },

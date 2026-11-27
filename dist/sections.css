@@ -26,7 +26,6 @@
   padding:clamp(44px,7vw,94px) max(19px,calc((100% - 1220px) / 2 - var(--frame)));
 }
 .chapter-blue { background:#e6effd; color:var(--ink); }
-.chapter-blue .eyebrow { background:#d8e7ff; color:#164eb6; }
 .chapter-blue .section-heading p { color:var(--muted); }
 .button-dark { background:var(--navy); color:var(--ice); }
 .button-dark:hover { background:#163d77; }
@@ -97,7 +96,7 @@
 .session-copy { width: min(100%, 760px); text-align: center; }
 .session-copy h3 { font-size: clamp(1.95rem, 4.1vw, 4rem); margin: 12px 0; text-wrap: balance; }
 .session-copy > p { max-width: 54ch; margin-inline: auto; color: #e0edff; }
-.session-copy .tag { color: #dbedff; background: #132d53d9; border-color: #9bc4ff70; }
+.session-host { color: #bdd9fa; font: 600 .9rem/1.3 var(--display); }
 .session-copy .people { display: flex; flex-wrap: wrap; justify-content: center; gap: 9px; }
 .session-copy .people li {
   padding: 7px 10px 7px 7px;
@@ -136,7 +135,6 @@
 }
 
 @media (max-width: 650px) {
-  .sessions .section-heading .eyebrow { margin-bottom: 7px; }
   .sessions .section-heading p { margin-top: 8px; font-size: .91rem; }
   .sessions .session-list { gap: 3px; margin-bottom: 7px; }
   .sessions .session-list a { padding: 5px 4px; min-height: 37px; font-size: .73rem; }
@@ -170,7 +168,6 @@
 .questions summary { padding:14px 16px; }
 .questions details p { padding:0 16px 16px; }
 .contact-cta { background:radial-gradient(ellipse at 85% 0%,#ffc99d 0%,#ffe4ce 30%,transparent 62%),linear-gradient(140deg,#e2edff,#fff6ee 76%); color:var(--ink); padding-block:clamp(47px,8vw,115px); }
-.contact-cta .eyebrow { background:#ffffff99; color:#163b78; }
 .contact-cta > p { color:#354963; }
 .contact-cta .button-outline { color:#102743; background:#ffffff83; border-color:#a9bad5; }
 .contact-cta .button-outline:hover { background:#fff; }
