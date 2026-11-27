@@ -3,6 +3,15 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
+    "build": "esbuild src/contact-cards.jsx --bundle --jsx=automatic --minify --legal-comments=eof --outfile=dist/contact-cards.js",
+    "prestart": "npm run build",
     "start": "node server.mjs"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
   }
 }

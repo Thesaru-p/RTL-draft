@@ -1,6 +1,6 @@
 # Road to Legacy 3.0
 
-Run `npm start` in this folder and open [the local preview](http://127.0.0.1:3003/). The project uses static HTML, CSS, and JavaScript with a Node.js server. There are no packages to install or build steps.
+Run `npm ci` once, then `npm start` and open [the local preview](http://127.0.0.1:3003/). The project uses HTML, CSS, JavaScript, and a React component for the organiser contacts. Startup builds the component with esbuild before launching the Node.js server. After editing [the contact cards](src/contact-cards.jsx), run `npm run build` to update an already running preview.
 
 The [Optivio reference](https://optivio.framer.website/) informed the page structure, from the framed hero and university strip to the modular overview, programme tabs, FAQ, and final call to action. The supplied flyers informed the navy, electric blue, ice white, and orange palette. The [original RTL 2.0 site](http://127.0.0.1:3001/) informed the event copy. Archived sessions, speakers, organiser contacts, university participation, and supporters are explicitly identified as being from RTL 2.0. Add verified 3.0 dates, programme and registration details to `dist/index.html` when available.
 
