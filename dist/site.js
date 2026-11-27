@@ -1,3 +1,5 @@
+import { cancelSectionScroll, scrollToSection } from "./section-scroll.js";
+
 const mobileMenu = document.querySelector(".mobile-menu");
 const menuSummary = mobileMenu.querySelector("summary");
 const directDestinations = new Set(["#home", "#memories", "#faq", "#contact"]);
@@ -21,12 +23,15 @@ document.addEventListener("click", event => {
   if (!destination) return;
 
   event.preventDefault();
+  cancelSectionScroll();
   if (location.hash !== fragment) history.pushState(null, "", fragment);
   const title = document.getElementById(destination.getAttribute("aria-labelledby"));
   title?.focus({ preventScroll: true });
 
   if (fragment === "#home") {
     window.scrollTo({ top: 0, behavior: "instant" });
+  } else if (fragment === "#memories" || fragment === "#faq") {
+    scrollToSection(destination);
   } else {
     destination.scrollIntoView({ block: "start", behavior: "instant" });
   }
