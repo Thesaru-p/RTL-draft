@@ -1,37 +1,22 @@
 const video = document.querySelector(".hero-video");
-const hero = video.closest(".hero");
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
-let inView = false;
 
 function updatePlayback() {
-  if (document.hidden || !inView || reducedMotion.matches) {
+  if (reducedMotion.matches) {
     video.pause();
     return;
   }
 
+  video.muted = true;
   if (!video.hasAttribute("src")) video.src = video.dataset.src;
-  video.play().catch(() => hero.classList.remove("has-animation"));
+  if (!document.hidden && video.paused) {
+    // Autoplay can be blocked by browser settings. Keep the hero readable.
+    video.play().catch(() => {});
+  }
 }
 
-video.addEventListener("playing", () => {
-  hero.classList.add("has-animation");
-});
-
-video.addEventListener("error", () => {
-  hero.classList.remove("has-animation");
-});
-
-reducedMotion.addEventListener("change", () => {
-  if (reducedMotion.matches) {
-    hero.classList.remove("has-animation");
-  }
-
-  updatePlayback();
-});
-
-new IntersectionObserver(([entry]) => {
-  inView = entry.isIntersecting;
-  updatePlayback();
-}, { threshold: 0.12 }).observe(hero);
+reducedMotion.addEventListener("change", updatePlayback);
 document.addEventListener("visibilitychange", updatePlayback);
+window.addEventListener("pageshow", updatePlayback);
+updatePlayback();
 

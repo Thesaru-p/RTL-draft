@@ -8,7 +8,7 @@ Edit the content in `dist/index.html`, the hero and shared styles in `dist/style
 
 The local preview plays the original Optivio glyph animation through an HTML video element. The characters and motion are rendered into the video frames. [Optivio reference](https://optivio.framer.website/)
 
-The playback script pauses the animation when the hero leaves the viewport and respects reduced-motion preferences. The original built-in ImageGen background remains available as the static fallback. [hero-animation.js](dist/hero-animation.js) · [hero-ribbon.webp](dist/assets/hero-ribbon.webp)
+The handshake video loops automatically and follows the browser’s reduced-motion preference. The hero uses its navy gradient while the video loads or whenever motion is disabled. [hero-animation.js](dist/hero-animation.js)
 
 Lower-page headings, cards, and photos reveal as they enter the viewport. Each plays once per load. Reduced-motion preferences keep the content static. [scroll-motion.js](dist/scroll-motion.js) · [sections.css](dist/sections.css)
 
