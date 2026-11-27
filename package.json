@@ -1,0 +1,8 @@
+{
+  "name": "road-to-legacy-3.0",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "node server.mjs"
+  }
+}
