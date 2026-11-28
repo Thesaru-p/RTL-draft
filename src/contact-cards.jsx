@@ -14,43 +14,31 @@ const organisers = [
 +  {
     name: "Dheeshana Alagiyawanna",
     image: "Dheeshana.webp",
-    email: "dheeshanaalagiyawanna@gmail.com",
-    phone: "+94714835998",
   },
   {
     name: "Pasindu Mendis",
     image: "Pasindu.webp",
-    email: "pasinduudana12m2@gmail.com",
-    phone: "+94719367720",
   },
   {
     name: "Oshadi Liyanage",
     image: "Oshadi.webp",
-    email: "liyanageoshadi99@gmail.com",
-    phone: "+94702502890",
   },
   {
     name: "Umaya Walpola",
     image: "Umaya.webp",
-    email: "umayawalpola@gmail.com",
-    phone: "+94765408463",
   },
   {
     name: "Asiri Harischandra",
     image: "Harischandra.webp",
-    email: "asiriharischandra33@gmail.com",
-    phone: "+94705780911",
   },
   {
     name: "Hesanda Nimneth",
     image: "Hesanda.webp",
-    email: "nhesanda@gmail.com",
-    phone: "+94752069515",
   },
 ];
 
 function OrganiserCard({ organiser, index }) {
-  const { name, image, email, phone } = organiser;
+  const { name, image } = organiser;
 
   return (
     <li className="rtl-contact-card" style={{ "--card-index": index }}>
@@ -66,12 +54,17 @@ function OrganiserCard({ organiser, index }) {
       <div className="rtl-contact-card__body">
         <h3>{name}</h3>
         <div className="rtl-contact-card__actions">
-          <a href={`mailto:${email}`} aria-label={`Email ${name}`}>
-            <AnimatedButtonLabel label="Email" palette={contactButtonPalette} />
-          </a>
-          <a href={`tel:${phone}`} aria-label={`Call ${name}`}>
-            <AnimatedButtonLabel label="Call" palette={contactButtonPalette} />
-          </a>
+          {["Email", "Call"].map(action => (
+            <a
+              key={action}
+              href="#"
+              aria-label={`${action} ${name}`}
+              aria-disabled="true"
+              onClick={event => event.preventDefault()}
+            >
+              <AnimatedButtonLabel label={action} palette={contactButtonPalette} />
+            </a>
+          ))}
         </div>
       </div>
       <span className="rtl-contact-card__corner" aria-hidden="true">→</span>
@@ -87,7 +80,7 @@ function OrganiserContacts() {
       </summary>
       <ul className="contact-grid">
         {organisers.map((organiser, index) => (
-          <OrganiserCard key={organiser.email} organiser={organiser} index={index} />
+          <OrganiserCard key={organiser.name} organiser={organiser} index={index} />
         ))}
       </ul>
     </details>
