@@ -1,3 +1,5 @@
+import { isSectionScrollActive } from "./section-scroll.js";
+
 const stage = document.querySelector(".session-sticky");
 const section = stage.closest(".sessions");
 const tabList = stage.querySelector(".session-list");
@@ -72,7 +74,7 @@ function startAt() {
 
 function updateFromScroll() {
   scrollUpdate = 0;
-  if (!linked) return;
+  if (!linked || isSectionScrollActive()) return;
 
   const start = startAt();
   const fraction = (scrollY - start) / step;

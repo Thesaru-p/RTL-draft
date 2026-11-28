@@ -9,17 +9,18 @@
   <link rel="preload" href="assets/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="sections.css">
-  <script src="site.js" defer></script>
+  <script type="module" src="site.js"></script>
   <script type="module" src="sessions.js"></script>
   <script src="hero-animation.js" defer></script>
   <script type="module" src="sponsor-strip.js"></script>
   <script type="module" src="scroll-motion.js"></script>
+  <script type="module" src="contact-cards.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <main id="main">
     <section class="hero" id="home" aria-labelledby="hero-title">
-      <video class="hero-video" data-src="https://framerusercontent.com/assets/fWNemIeXFDQFKLDjdAfNlE4R6s.mp4" preload="none" muted loop playsinline aria-hidden="true"></video>
+      <video class="hero-video" data-src="https://framerusercontent.com/assets/fWNemIeXFDQFKLDjdAfNlE4R6s.mp4" preload="auto" autoplay muted loop playsinline aria-hidden="true"></video>
       <header class="header">
         <a class="brand" href="#home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>Road to Legacy</span></a>
         <nav class="desktop-nav" aria-label="Main navigation">
@@ -33,7 +34,7 @@
       </header>
       <div class="hero-body">
         <p class="hero-kicker"><span></span> Do you speak binary?</p>
-        <h1 id="hero-title">Road to Legacy <em>3.0</em></h1>
+        <h1 id="hero-title" tabindex="-1">Road to Legacy <em>3.0</em></h1>
         <p class="hero-description">An IT career event for first-year undergraduates. Learn from industry experts and connect with students across Sri Lanka.</p>
         <div class="hero-actions">
           <a class="button button-hot" href="#about">Explore the event <span aria-hidden="true">↘</span></a>
@@ -44,7 +45,7 @@
 
     <section class="wrap overview" id="about" aria-labelledby="about-title">
       <div class="section-heading section-split">
-        <div><span class="eyebrow">About the event</span><h2 id="about-title">Your next step<br>in tech</h2></div>
+        <div><h2 id="about-title">Your next step<br>in tech</h2></div>
         <p>Road to Legacy connects first-year IT undergraduates with industry professionals and students across universities.</p>
       </div>
       <div class="overview-grid">
@@ -58,7 +59,7 @@
     </section>
 
     <section class="wrap campus" id="campuses" aria-labelledby="campus-title">
-      <div class="section-heading centered"><span class="eyebrow">University collaboration</span><h2 id="campus-title">Three campuses,<br>one community</h2><p>The IT Legacy network brings together students from the universities represented at Road to Legacy 2.0.</p></div>
+      <div class="section-heading centered"><h2 id="campus-title">Three campuses,<br>one community</h2><p>The IT Legacy network brings together students from the universities represented at Road to Legacy 2.0.</p></div>
       <ul class="campus-grid">
         <li><span class="campus-mark">USJ</span><h3>University of Sri Jayewardenepura</h3><p>IEEE Student Branch</p></li>
         <li><span class="campus-mark">UOC</span><h3>University of Colombo</h3><p>Student collaborators</p></li>
@@ -67,7 +68,7 @@
     </section>
 
     <section class="wrap pathway" aria-labelledby="path-title">
-      <div class="section-heading centered"><span class="eyebrow">Start here</span><h2 id="path-title">Find your way into IT</h2><p>Get to know the event, hear from past speakers, and meet the people behind the community.</p></div>
+      <div class="section-heading centered"><h2 id="path-title">Find your way into IT</h2><p>Get to know the event, hear from past speakers, and meet the people behind the community.</p></div>
       <ol class="path-grid">
         <li><a href="#about"><span>01</span><h3>Discover Road to Legacy</h3><p>See what the event offers first-year students.</p></a></li>
         <li><a href="#sessions"><span>02</span><h3>Explore the sessions</h3><p>Find a topic and get to know the RTL 2.0 speakers.</p></a></li>
@@ -99,9 +100,8 @@
 
     <section class="sessions chapter chapter-blue" id="sessions" aria-labelledby="sessions-title">
       <div class="section-heading centered">
-        <span class="eyebrow">RTL 2.0 programme</span>
         <h2 id="sessions-title">Explore the sessions</h2>
-        <p>From software and AI to games, leadership and careers. See what industry speakers shared on 31 May 2025.</p>
+        <p>Revisit six Road to Legacy 2.0 sessions from 31 May 2025, covering software, AI, games, leadership and careers.</p>
       </div>
       <div class="session-sticky">
         <div class="session-layout" data-sessions>
@@ -116,7 +116,7 @@
           <div class="session-panels">
             <article class="session-detail" id="session-software">
               <div class="session-copy">
-              <span class="tag">WSO2</span>
+              <span class="session-host">WSO2</span>
               <h3>Software Engineering</h3>
               <p>Modern development practices and the future of software engineering, with hands-on examples and case studies from WSO2.</p>
               <ul class="people">
@@ -128,7 +128,7 @@
             </article>
             <article class="session-detail" id="session-cyber">
               <div class="session-copy">
-              <span class="tag">TIQRI</span>
+              <span class="session-host">TIQRI</span>
               <h3>AI &amp; Cybersecurity</h3>
               <p>TIQRI experts explore how artificial intelligence intersects with today’s cybersecurity challenges.</p>
               <ul class="people">
@@ -140,7 +140,7 @@
             </article>
             <article class="session-detail" id="session-business">
               <div class="session-copy">
-              <span class="tag">SPIL Glass Software</span>
+              <span class="session-host">SPIL Glass Software</span>
               <h3>Project Management &amp; Business Analysis</h3>
               <p>How teams plan and execute projects, and the business analysis techniques that help them make decisions.</p>
               <ul class="people">
@@ -151,7 +151,7 @@
             </article>
             <article class="session-detail" id="session-game">
               <div class="session-copy">
-              <span class="tag">Mogo Games</span>
+              <span class="session-host">Mogo Games</span>
               <h3>Game Development</h3>
               <p>How developers build games from concept to deployment, with a look at the tools they use along the way.</p>
               <ul class="people">
@@ -163,7 +163,7 @@
             </article>
             <article class="session-detail" id="session-panel">
               <div class="session-copy">
-              <span class="tag">Industry panel</span>
+              <span class="session-host">Industry panel</span>
               <h3>Panel Discussion</h3>
               <p>Industry professionals discuss career growth, technology trends and professional development.</p>
               <ul class="people">
@@ -176,7 +176,7 @@
             </article>
             <article class="session-detail" id="session-talk">
               <div class="session-copy">
-              <span class="tag">Popcorn Teams</span>
+              <span class="session-host">Popcorn Teams</span>
               <h3>Motivational Speech</h3>
               <p>A session on personal and professional growth, leadership, and pursuing excellence in your career.</p>
               <ul class="people">
@@ -193,14 +193,14 @@
 
     <section class="wrap community" id="community" aria-labelledby="community-title">
       <figure class="community-photo"><img src="assets/memory-4.webp" alt="Road to Legacy students and organisers together outdoors" width="740" height="493" loading="lazy" decoding="async"></figure>
-      <div class="community-copy"><span class="eyebrow">The IT Legacy network</span><h2 id="community-title">Stay connected to tech</h2><p>IT Legacy brings university students and industry closer together through networking, knowledge-sharing, and conversations about new technology.</p>
+      <div class="community-copy"><h2 id="community-title">Stay connected to tech</h2><p>IT Legacy brings university students and industry closer together through networking, knowledge-sharing, and conversations about new technology.</p>
         <ul><li>Meet students from other universities.</li><li>Learn what is changing in the IT industry.</li><li>Share insights about university and career paths.</li></ul>
         <a class="button button-dark" href="https://chat.whatsapp.com/DpmeAHbJwSfHa6WPk45m1V">Join the IT Legacy network</a></div>
     </section>
 
     <section class="wrap memories" id="memories" aria-labelledby="memories-title">
       <div class="section-heading section-split">
-        <div><span class="eyebrow">Event archive</span><h2 id="memories-title">Road to Legacy memories</h2></div>
+        <div><h2 id="memories-title" tabindex="-1">Road to Legacy memories</h2></div>
         <a class="button button-light" href="https://www.facebook.com/ITlegacySL/videos/3981889265430372/">Watch the recap <span aria-hidden="true">↗</span></a>
       </div>
       <div class="gallery">
@@ -212,8 +212,7 @@
 
     <section class="wrap faq" id="faq" aria-labelledby="faq-title">
       <div>
-        <span class="eyebrow">FAQ</span>
-        <h2 id="faq-title">Good to know</h2>
+        <h2 id="faq-title" tabindex="-1">Good to know</h2>
         <p>Learn who the event is for and how the IT Legacy community works.</p>
       </div>
       <div class="questions">
@@ -237,18 +236,10 @@
     </section>
 
     <section class="contact-cta" id="contact" aria-labelledby="contact-title">
-      <span class="eyebrow">IT Legacy community</span>
-      <h2 id="contact-title">Follow Road to Legacy 3.0</h2>
+      <h2 id="contact-title" tabindex="-1">Follow Road to Legacy 3.0</h2>
       <p>Follow IT Legacy for event news and updates.</p>
       <div class="socials"><a class="button button-hot" href="https://instagram.com/itlegacy.team">Instagram <span aria-hidden="true">↗</span></a><a class="button button-outline" href="https://facebook.com/ITlegacySL">Facebook</a><a class="button button-outline" href="https://linkedin.com/company/it-legacy">LinkedIn</a></div>
-      <details class="archive-contacts"><summary>Contact the RTL 2.0 organisers</summary><ul class="contact-grid people">
-        <li><img src="assets/Dheeshana.webp" width="52" height="52" alt="" loading="lazy"><span><strong>Dheeshana Alagiyawanna</strong><a href="mailto:dheeshanaalagiyawanna@gmail.com" aria-label="Email Dheeshana Alagiyawanna">Email</a><a href="tel:+94714835998" aria-label="Call Dheeshana Alagiyawanna">Call</a></span></li>
-        <li><img src="assets/Pasindu.webp" width="52" height="52" alt="" loading="lazy"><span><strong>Pasindu Mendis</strong><a href="mailto:pasinduudana12m2@gmail.com" aria-label="Email Pasindu Mendis">Email</a><a href="tel:+94719367720" aria-label="Call Pasindu Mendis">Call</a></span></li>
-        <li><img src="assets/Oshadi.webp" width="52" height="52" alt="" loading="lazy"><span><strong>Oshadi Liyanage</strong><a href="mailto:liyanageoshadi99@gmail.com" aria-label="Email Oshadi Liyanage">Email</a><a href="tel:+94702502890" aria-label="Call Oshadi Liyanage">Call</a></span></li>
-        <li><img src="assets/Umaya.webp" width="52" height="52" alt="" loading="lazy"><span><strong>Umaya Walpola</strong><a href="mailto:umayawalpola@gmail.com" aria-label="Email Umaya Walpola">Email</a><a href="tel:+94765408463" aria-label="Call Umaya Walpola">Call</a></span></li>
-        <li><img src="assets/Harischandra.webp" width="52" height="52" alt="" loading="lazy"><span><strong>Asiri Harischandra</strong><a href="mailto:asiriharischandra33@gmail.com" aria-label="Email Asiri Harischandra">Email</a><a href="tel:+94705780911" aria-label="Call Asiri Harischandra">Call</a></span></li>
-        <li><img src="assets/Hesanda.webp" width="52" height="52" alt="" loading="lazy"><span><strong>Hesanda Nimneth</strong><a href="mailto:nhesanda@gmail.com" aria-label="Email Hesanda Nimneth">Email</a><a href="tel:+94752069515" aria-label="Call Hesanda Nimneth">Call</a></span></li>
-      </ul></details>
+      <div id="organiser-contacts"></div>
     </section>
   </main>
   <footer class="footer">
